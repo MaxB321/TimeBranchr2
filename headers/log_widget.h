@@ -3,6 +3,7 @@
 #include "pch.h"
 #include "user_data.h"
 #include "user_settings.h"
+#include "category_widget.h"
 #include "timer_widget.h"
 #include "enums.h"
 #include "util.h"
@@ -13,13 +14,13 @@ class LogWidget : public QObject
     Q_OBJECT
 
 public:
-    explicit LogWidget(QTreeWidget& uiTreeWidget, UserData& userDataStruct, UserSettings& userSettingsStruct, TimerWidget& timerWidget);
-    void AddLog();
+    explicit LogWidget(QTreeWidget& uiTreeWidget, UserData& userDataStruct, UserSettings& userSettingsStruct);
+    void AddLog(TimerWidget& timerWidget, CategoryWidget& categoryWidget);
     void ClearLogView();
     void DeleteLog();
-    void DisplayLogs();
-    void DisplayLogsAscending();
-    void DisplayLogsDescending();
+    void DisplayLogs(CategoryWidget& categoryWidget);
+    void DisplayLogsAscending(std::string& categoryId);
+    void DisplayLogsDescending(std::string& categoryId);
     std::string GetCurCategoryId();
     void GetDatetime();
     void InitLogTree();
@@ -30,7 +31,6 @@ public:
 
 private:
     std::string m_curCategoryId{};
-    TimerWidget& m_timerWidget;
     QTreeWidget& m_uiTreeWidget;
     UserData& m_userData;
     UserSettings& m_userSettings;

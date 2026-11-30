@@ -6,7 +6,7 @@ struct UserSettings
 {
     bool DarkMode{true};
     bool CategorySortAscending{true};
-    bool LogSortAscending{true};
+    bool LogSortAscending{false};
     bool ShowSubcatTotals{true};
     bool ShowUsername{true};
 };
