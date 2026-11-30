@@ -54,7 +54,36 @@ void LogWidget::DisplayLogs(CategoryWidget& categoryWidget)
 
 void LogWidget::DisplayLogsAscending(std::string& categoryId)
 {
+    m_uiTreeWidget.clear();
+    
+    auto logsIt = m_userData.logs.find(categoryId);
+    auto datesIt = m_userData.logsDatetime.find(categoryId);
+    if (logsIt == m_userData.logs.end() || datesIt == m_userData.logsDatetime.end())
+        return;
 
+    const std::vector<int>& logsVec = logsIt->second;
+    const std::vector<std::chrono::system_clock::time_point>& datesVec = datesIt->second;
+    const size_t count = std::min(logsVec.size(), datesVec.size());
+
+    // iterate oldest -> newest
+    for (uint64_t i{0}; i < count; ++i)
+    {
+        const int val = logsVec[i];
+        const int s = val % 60;
+        const int m = (val % 3600) / 60;
+        const int h = val / 3600;
+        const std::string logStr = std::format("{:02}:{:02}:{:02}", h, m, s);
+
+        // datetime string (local time)
+        const auto secs = std::chrono::floor<std::chrono::seconds>(datesVec[i]);
+        const std::chrono::zoned_time local{std::chrono::current_zone(), secs};
+        const std::string dateStr = std::format("{:%Y-%m-%d %H:%M:%S}", local);
+
+        QTreeWidgetItem* newLog = new QTreeWidgetItem(&m_uiTreeWidget);
+        newLog->setText(0, QString::fromStdString(logStr));
+        newLog->setText(1, QString::fromStdString(dateStr));
+        newLog->setData(1, Qt::ItemDataRole::UserRole, QVariant::fromValue<qint64>(secs.time_since_epoch().count()));
+    }
 }
 
 void LogWidget::DisplayLogsDescending(std::string& categoryId)
@@ -66,21 +95,21 @@ void LogWidget::DisplayLogsDescending(std::string& categoryId)
     if (logsIt == m_userData.logs.end() || datesIt == m_userData.logsDatetime.end())
         return;
 
-    const std::vector<int>& logs = logsIt->second;
-    const std::vector<std::chrono::system_clock::time_point>& dates = datesIt->second;
-    const size_t count = std::min(logs.size(), dates.size());
+    const std::vector<int>& logsVec = logsIt->second;
+    const std::vector<std::chrono::system_clock::time_point>& datesVec = datesIt->second;
+    const size_t count = std::min(logsVec.size(), datesVec.size());
 
     // iterate newest -> oldest
     for (uint64_t i{count}; i-- > 0;)
     {
-        const int val = logs[i];
+        const int val = logsVec[i];
         const int s = val % 60;
         const int m = (val % 3600) / 60;
         const int h = val / 3600;
         const std::string logStr = std::format("{:02}:{:02}:{:02}", h, m, s);
 
         // datetime string (local time)
-        const auto secs = std::chrono::floor<std::chrono::seconds>(dates[i]);
+        const auto secs = std::chrono::floor<std::chrono::seconds>(datesVec[i]);
         const std::chrono::zoned_time local{std::chrono::current_zone(), secs};
         const std::string dateStr = std::format("{:%Y-%m-%d %H:%M:%S}", local);
 
