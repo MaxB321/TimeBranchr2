@@ -21,8 +21,8 @@ public:
     void DisplayLogs(CategoryWidget& categoryWidget);
     void DisplayLogsAscending(std::string& categoryId);
     void DisplayLogsDescending(std::string& categoryId);
-    std::string GetCurCategoryId();
     void GetDatetime();
+    std::string GetTimedCategoryId();
     void InitLogTree();
     bool LogsDisplayed();
     void LoadLogs();
@@ -30,7 +30,7 @@ public:
 
 
 private:
-    std::string m_curCategoryId{};
+    std::string m_timedCategoryId{};
     QTreeWidget& m_uiTreeWidget;
     UserData& m_userData;
     UserSettings& m_userSettings;

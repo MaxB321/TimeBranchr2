@@ -16,8 +16,8 @@ void LogWidget::AddLog(const uint32_t& seconds, CategoryWidget& categoryWidget)
         return;
 
     std::chrono::system_clock::time_point curDateTime = std::chrono::floor<std::chrono::seconds>(std::chrono::system_clock::now());
-    m_userData.logs[m_curCategoryId].push_back(seconds);
-    m_userData.logsDatetime[m_curCategoryId].push_back(curDateTime);
+    m_userData.logs[m_timedCategoryId].push_back(seconds);
+    m_userData.logsDatetime[m_timedCategoryId].push_back(curDateTime);
 
     DisplayLogs(categoryWidget);
     
@@ -91,14 +91,14 @@ void LogWidget::DisplayLogsDescending(std::string& categoryId)
     }
 }
 
-std::string LogWidget::GetCurCategoryId()
-{
-    return m_curCategoryId;
-}
-
 void LogWidget::GetDatetime()
 {
 
+}
+
+std::string LogWidget::GetTimedCategoryId()
+{
+    return m_timedCategoryId;
 }
 
 void LogWidget::InitLogTree()
@@ -122,7 +122,7 @@ void LogWidget::LoadLogs()
 
 void LogWidget::SetCurCategoryId(std::string& categoryId)
 {
-    m_curCategoryId = categoryId;
+    m_timedCategoryId = categoryId;
 }
 
 
