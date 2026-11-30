@@ -10,9 +10,8 @@ LogWidget::LogWidget(QTreeWidget& uiTreeWidget, UserData& userDataStruct, UserSe
 
 }
 
-void LogWidget::AddLog(TimerWidget& timerWidget, CategoryWidget& categoryWidget)
+void LogWidget::AddLog(const uint32_t& seconds, CategoryWidget& categoryWidget)
 {
-    uint32_t seconds{timerWidget.GetSeconds()};
     if (seconds == 0)
         return;
 

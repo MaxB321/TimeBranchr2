@@ -64,5 +64,5 @@ void ToolbarWidget::StartTimer()
 void ToolbarWidget::StopTimer()
 {
     m_timerWidget.StopTimer();
-    m_logWidget.AddLog(m_timerWidget, m_categoryWidget);
+    m_logWidget.AddLog(m_timerWidget.GetSeconds(), m_categoryWidget);
 }

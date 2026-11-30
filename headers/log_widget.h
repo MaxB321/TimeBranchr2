@@ -15,7 +15,7 @@ class LogWidget : public QObject
 
 public:
     explicit LogWidget(QTreeWidget& uiTreeWidget, UserData& userDataStruct, UserSettings& userSettingsStruct);
-    void AddLog(TimerWidget& timerWidget, CategoryWidget& categoryWidget);
+    void AddLog(const uint32_t& seconds, CategoryWidget& categoryWidget);
     void ClearLogView();
     void DeleteLog();
     void DisplayLogs(CategoryWidget& categoryWidget);
