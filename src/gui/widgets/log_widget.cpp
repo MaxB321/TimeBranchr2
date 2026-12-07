@@ -149,7 +149,7 @@ void LogWidget::LoadLogs()
 
 }
 
-void LogWidget::SetCurCategoryId(std::string& categoryId)
+void LogWidget::SetTimedCategoryId(std::string& categoryId)
 {
     m_timedCategoryId = categoryId;
 }

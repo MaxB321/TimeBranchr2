@@ -26,7 +26,7 @@ public:
     void InitLogTree();
     bool LogsDisplayed();
     void LoadLogs();
-    void SetCurCategoryId(std::string& categoryId);
+    void SetTimedCategoryId(std::string& categoryId);
 
 
 private:
