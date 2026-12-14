@@ -3,8 +3,6 @@
 #include "pch.h"
 #include "user_data.h"
 #include "user_settings.h"
-#include "category_widget.h"
-#include "timer_widget.h"
 #include "enums.h"
 #include "util.h"
 
@@ -15,18 +13,21 @@ class LogWidget : public QObject
 
 public:
     explicit LogWidget(QTreeWidget& uiTreeWidget, UserData& userDataStruct, UserSettings& userSettingsStruct);
-    void AddLog(const uint32_t& seconds, CategoryWidget& categoryWidget);
+    void AddLog(const uint32_t& seconds, std::string& categoryId);
     void ClearLogView();
     void DeleteLog();
-    void DisplayLogs(CategoryWidget& categoryWidget);
-    void DisplayLogsAscending(std::string& categoryId);
-    void DisplayLogsDescending(std::string& categoryId);
+    void DisplayLogs(const std::string& categoryId);
+    void DisplayLogsAscending(const std::string& categoryId);
+    void DisplayLogsDescending(const std::string& categoryId);
     void GetDatetime();
     std::string GetTimedCategoryId();
     void InitLogTree();
     bool LogsDisplayed();
     void LoadLogs();
     void SetTimedCategoryId(std::string& categoryId);
+
+public slots:
+    void DisplayLogsSlot(const QString& categoryId);
 
 
 private:

@@ -10,7 +10,7 @@ LogWidget::LogWidget(QTreeWidget& uiTreeWidget, UserData& userDataStruct, UserSe
 
 }
 
-void LogWidget::AddLog(const uint32_t& seconds, CategoryWidget& categoryWidget)
+void LogWidget::AddLog(const uint32_t& seconds, std::string& categoryId)
 {
     if (seconds == 0)
         return;
@@ -19,7 +19,7 @@ void LogWidget::AddLog(const uint32_t& seconds, CategoryWidget& categoryWidget)
     m_userData.logs[m_timedCategoryId].push_back(seconds);
     m_userData.logsDatetime[m_timedCategoryId].push_back(curDateTime);
 
-    DisplayLogs(categoryWidget);
+    DisplayLogs(categoryId);
     
     // self.log_added.emit(self._category_id)
 }
@@ -34,25 +34,22 @@ void LogWidget::DeleteLog()
 
 }
 
-void LogWidget::DisplayLogs(CategoryWidget& categoryWidget)
+void LogWidget::DisplayLogs(const std::string& categoryId)
 {
-    QTreeWidgetItem* curItem = categoryWidget.GetSelectedCategory();
-    if (!curItem)
-        return;
+    QTreeWidgetItem& curItem = *m_userData.categoryItemMap[categoryId];
 
-    std::string curItemName = curItem->text(0).toStdString();
+    std::string curItemName = curItem.text(0).toStdString();
     QTreeWidgetItem* header = m_uiTreeWidget.headerItem();
     std::string text = std::format("Logs - {}", curItemName);
     header->setText(0, QString::fromStdString(text));
 
-    std::string categoryId = categoryWidget.GetCategoryId(curItem);
     if (m_userSettings.LogSortAscending)
         DisplayLogsAscending(categoryId);
     else
         DisplayLogsDescending(categoryId);
 }
 
-void LogWidget::DisplayLogsAscending(std::string& categoryId)
+void LogWidget::DisplayLogsAscending(const std::string& categoryId)
 {
     m_uiTreeWidget.clear();
     
@@ -86,7 +83,7 @@ void LogWidget::DisplayLogsAscending(std::string& categoryId)
     }
 }
 
-void LogWidget::DisplayLogsDescending(std::string& categoryId)
+void LogWidget::DisplayLogsDescending(const std::string& categoryId)
 {
     m_uiTreeWidget.clear();
     
@@ -118,6 +115,11 @@ void LogWidget::DisplayLogsDescending(std::string& categoryId)
         newLog->setText(1, QString::fromStdString(dateStr));
         newLog->setData(1, Qt::ItemDataRole::UserRole, QVariant::fromValue<qint64>(secs.time_since_epoch().count()));
     }
+}
+
+void LogWidget::DisplayLogsSlot(const QString& categoryId)
+{
+    DisplayLogs(categoryId.toStdString());
 }
 
 void LogWidget::GetDatetime()

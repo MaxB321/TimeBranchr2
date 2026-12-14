@@ -9,6 +9,7 @@ CategoryWidget::CategoryWidget(QTreeWidget& uiTreeWidget, UserData& userDataStru
     InitCategoryTree();
 
     connect(&m_uiTreeWidget, &QTreeWidget::itemDoubleClicked, this, &CategoryWidget::EditWidgetText);
+    connect(&m_uiTreeWidget, &QTreeWidget::currentItemChanged, this, &CategoryWidget::OnCurrentItemChange);
 }
 
 void CategoryWidget::AddCategory()
@@ -158,6 +159,11 @@ void CategoryWidget::FreeItem(const std::string& categoryId, QTreeWidgetItem* it
     m_userData.categoryTypeMap.erase(categoryId);
 }
 
+QString CategoryWidget::GetQtCategoryId(QTreeWidgetItem* item)
+{
+    return item->data(0, Qt::ItemDataRole::UserRole).toString();
+}
+
 std::string CategoryWidget::GetCategoryId(QTreeWidgetItem* item)
 {
     return item->data(0, Qt::ItemDataRole::UserRole).toString().toStdString();
@@ -252,6 +258,14 @@ void CategoryWidget::LoadCategories()
 void CategoryWidget::LoadSubCategories()
 {
 
+}
+
+void CategoryWidget::OnCurrentItemChange(QTreeWidgetItem* current)
+{
+    if (!current) 
+        return;
+
+    emit CategorySelected(GetQtCategoryId(current));
 }
 
 void CategoryWidget::ShowSubcatTotalTime()

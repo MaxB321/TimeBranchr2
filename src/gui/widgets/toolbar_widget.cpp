@@ -57,12 +57,14 @@ void ToolbarWidget::StartTimer()
         QTreeWidgetItem* item = m_categoryWidget.GetSelectedCategory();
         m_timerWidget.StartTimer();
         std::string categoryId = m_categoryWidget.GetCategoryId(item);
-        m_logWidget.SetCurCategoryId(categoryId);
+        m_logWidget.SetTimedCategoryId(categoryId);
     }
 }
 
 void ToolbarWidget::StopTimer()
 {
     m_timerWidget.StopTimer();
-    m_logWidget.AddLog(m_timerWidget.GetSeconds(), m_categoryWidget);
+    
+    std::string categoryId = m_categoryWidget.GetCategoryId(m_categoryWidget.GetSelectedCategory());
+    m_logWidget.AddLog(m_timerWidget.GetSeconds(), categoryId);
 }

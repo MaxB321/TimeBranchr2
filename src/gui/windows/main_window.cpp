@@ -14,5 +14,7 @@ MainWindow::MainWindow(UserData& userDataStruct, UserSettings& userSettingsStruc
     m_pLogWidget = new LogWidget(*logTreeWidget, userDataStruct, userSettingsStruct);
     m_pToolbarWidget = new ToolbarWidget(*this, *m_pTimerWidget, *m_pCategoryWidget, *m_pLogWidget);
     addToolBar(m_pToolbarWidget);
+
+    connect(m_pCategoryWidget, &CategoryWidget::CategorySelected, m_pLogWidget, &LogWidget::DisplayLogsSlot);
 }
 
