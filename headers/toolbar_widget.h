@@ -1,9 +1,6 @@
 #pragma once 
 
 #include "pch.h"
-#include "timer_widget.h"
-#include "category_widget.h"
-#include "log_widget.h"
 
 
 class ToolbarWidget : public QToolBar
@@ -11,16 +8,19 @@ class ToolbarWidget : public QToolBar
     Q_OBJECT
 
 public:
-    explicit ToolbarWidget(QWidget& parent, TimerWidget& timerWidget, CategoryWidget& categoryWidget, LogWidget& logWidget);
-    void CreateCategory();
-    void DeleteCategory();
-    void PauseTimer();
-    void StartTimer();
-    void StopTimer();
+    explicit ToolbarWidget(QWidget& parent);
 
-private:
-    TimerWidget& m_timerWidget;
-    CategoryWidget& m_categoryWidget;
-    LogWidget& m_logWidget;
+    QAction* m_pNewCategoryButton{nullptr};
+    QAction* m_pDeleteCategoryButton{nullptr};
+    QAction* m_pStartButton{nullptr};
+    QAction* m_pPauseButton{nullptr};
+    QAction* m_pStopButton{nullptr};
+
+signals:
+    void NewCategoryClicked();
+    void DeleteCategoryClicked();    
+    void StartClicked();
+    void PauseClicked();
+    void StopClicked();
 
 };

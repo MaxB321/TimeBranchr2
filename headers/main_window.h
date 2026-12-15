@@ -19,6 +19,10 @@ private:
     LogWidget* m_pLogWidget{};
     TimerWidget* m_pTimerWidget{};
     ToolbarWidget* m_pToolbarWidget{};
+
+private slots:
+    void StartTimer();
+    void StopTimer();
     
 };
 

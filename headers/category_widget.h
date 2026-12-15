@@ -20,7 +20,6 @@ public:
     void DisplayTotalTime(QTreeWidgetItem& item, int& time); // will do after LogWidget
     void EditWidgetText();
     std::string FormatCategoryTime(int& time); // will do after LogWidget
-    QString GetQtCategoryId(QTreeWidgetItem* item);
     std::string GetCategoryId(QTreeWidgetItem* item);
     CategoryType GetCategoryType(std::string& categoryId);
     QTreeWidgetItem* GetSelectedCategory();
@@ -41,11 +40,14 @@ signals:
 
 private:
     void FreeItem(const std::string& categoryId, QTreeWidgetItem* item = nullptr);
-    void OnCurrentItemChange(QTreeWidgetItem* current);
+    QString GetQtCategoryId(QTreeWidgetItem* item);
 
     QTreeWidget& m_uiTreeWidget;
     UserData& m_userData;
     UserSettings& m_userSettings;
+
+private slots:
+    void OnCurrentItemChange(QTreeWidgetItem* current);
 
 
 protected:
