@@ -4,6 +4,8 @@
 
 struct UserSettings
 {
+    std::string userName{};
+
     bool DarkMode{true};
     bool CategorySortAscending{true};
     bool LogSortAscending{false};
@@ -14,10 +16,10 @@ struct UserSettings
 
 namespace SettingsFile
 {
-    void CreateFile();
+    void GenerateFile();
     bool FileExists();
-    bool GetFlag();
     void Load();
     void Save();
     void SetFlag();
+    void SetUserName(std::string& name);
 }
