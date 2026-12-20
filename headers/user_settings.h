@@ -1,6 +1,8 @@
 #pragma once
 
 #include "pch.h"
+#include "paths.h"
+
 
 struct UserSettings
 {
@@ -18,7 +20,7 @@ namespace SettingsFile
 {
     void GenerateFile();
     bool FileExists();
-    void Load();
+    void Load(UserSettings& settingsStruct);
     void Save();
     void SetFlag();
     void SetUserName(std::string& name);

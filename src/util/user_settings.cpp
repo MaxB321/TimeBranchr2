@@ -9,11 +9,20 @@ void SettingsFile::GenerateFile()
 
 bool SettingsFile::FileExists()
 {
-    return true;
+    const std::filesystem::path path{Paths::GetSettingsPath()};
+
+    return std::filesystem::exists(path) && std::filesystem::is_regular_file(path);
 }
 
-void SettingsFile::Load()
+void SettingsFile::Load(UserSettings& settingsStruct)
 {
+    if (!FileExists())
+    {
+        GenerateFile();
+        return;
+    }
+
+    // populate struct 
 
 }
 
