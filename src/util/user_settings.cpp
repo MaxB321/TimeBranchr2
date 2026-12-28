@@ -2,19 +2,38 @@
 #include "user_settings.h"
 
 
-void SettingsFile::GenerateFile()
+UserSettings::UserSettings()
+    : m_filePath(Paths::GetSettingsPath())
 {
-
+    Load();
 }
 
-bool SettingsFile::FileExists()
+void UserSettings::GenerateFile()
 {
-    const std::filesystem::path path{Paths::GetSettingsPath()};
+    const nlohmann::ordered_json data = {
+        {"UserName",              m_userName},
+        {"CategorySortAscending", m_categorySortAscending},
+        {"DarkMode",              m_darkMode},
+        {"LogSortAscending",      m_logSortAscending},
+        {"ShowSubcatTotals",      m_showSubcatTotals},
+        {"ShowUsername",          m_showUsername}
+    };
 
-    return std::filesystem::exists(path) && std::filesystem::is_regular_file(path);
+    std::ofstream file(m_filePath);
+    file << data.dump(4) << '\n';
 }
 
-void SettingsFile::Load(UserSettings& settingsStruct)
+const std::filesystem::path& UserSettings::GetFilePath() const
+{
+    return m_filePath;
+}
+
+bool UserSettings::FileExists() const
+{
+    return std::filesystem::exists(m_filePath) && std::filesystem::is_regular_file(m_filePath);
+}
+
+void UserSettings::Load()
 {
     if (!FileExists())
     {
@@ -22,21 +41,21 @@ void SettingsFile::Load(UserSettings& settingsStruct)
         return;
     }
 
-    // populate struct 
+    // populate members 
 
 }
 
-void SettingsFile::Save()
+void UserSettings::Save()
 {
 
 }
 
-void SettingsFile::SetFlag()
+void UserSettings::SetFlag()
 {
 
 }
 
-void SettingsFile::SetUserName(std::string& name)
+void UserSettings::SetUserName()
 {
 
 }

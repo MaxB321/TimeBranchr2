@@ -8,10 +8,10 @@ int main(int argc, char *argv[])
 {
     QApplication app(argc, argv);
 
+    Paths::GenerateRootDir();
+
     UserData* userData = new UserData{};
     UserSettings* userSettings = new UserSettings{};
-
-    SettingsFile::Load(*userSettings);
 
     MainWindow mainWindow(*userData, *userSettings);
     mainWindow.show();

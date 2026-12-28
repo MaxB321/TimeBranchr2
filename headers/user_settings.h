@@ -4,24 +4,28 @@
 #include "paths.h"
 
 
-struct UserSettings
+class UserSettings
 {
-    std::string userName{};
+public:
+    explicit UserSettings();
 
-    bool DarkMode{true};
-    bool CategorySortAscending{true};
-    bool LogSortAscending{false};
-    bool ShowSubcatTotals{true};
-    bool ShowUsername{true};
-};
-
-
-namespace SettingsFile
-{
     void GenerateFile();
-    bool FileExists();
-    void Load(UserSettings& settingsStruct);
+    const std::filesystem::path& GetFilePath() const;
+    bool FileExists() const;
+    void Load();
     void Save();
     void SetFlag();
-    void SetUserName(std::string& name);
-}
+    void SetUserName();
+
+
+    std::string m_userName{};
+
+    bool m_categorySortAscending{true};
+    bool m_darkMode{true};
+    bool m_logSortAscending{false};
+    bool m_showSubcatTotals{true};
+    bool m_showUsername{true};
+
+private:
+    const std::filesystem::path m_filePath{};
+};

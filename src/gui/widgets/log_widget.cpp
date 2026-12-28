@@ -43,7 +43,7 @@ void LogWidget::DisplayLogs(const std::string& categoryId)
     std::string text = std::format("Logs - {}", curItemName);
     header->setText(0, QString::fromStdString(text));
 
-    if (m_userSettings.LogSortAscending)
+    if (m_userSettings.m_logSortAscending)
         DisplayLogsAscending(categoryId);
     else
         DisplayLogsDescending(categoryId);

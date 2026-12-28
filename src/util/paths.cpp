@@ -52,3 +52,18 @@ std::filesystem::path Paths::GetSettingsPath()
 
     return base / kSettingsFileName;
 }
+
+void Paths::GenerateRootDir()
+{
+    if (!RootExists())
+    {
+        std::filesystem::create_directory(GetRootPath());
+    }
+}
+
+bool Paths::RootExists()
+{
+    std::filesystem::path root{GetRootPath()};
+
+    return std::filesystem::exists(root) && std::filesystem::is_directory(root);
+}

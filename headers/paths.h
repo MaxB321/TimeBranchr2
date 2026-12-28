@@ -12,4 +12,8 @@ namespace Paths
     std::filesystem::path GetRoamingAppData();
     std::filesystem::path GetRootPath();
     std::filesystem::path GetSettingsPath();
+
+    void GenerateRootDir();
+
+    bool RootExists();
 }
