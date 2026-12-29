@@ -41,8 +41,17 @@ void UserSettings::Load()
         return;
     }
 
-    // populate members 
+    // populate members
+    std::ifstream file(m_filePath);
 
+    const nlohmann::json data = nlohmann::json::parse(file);
+
+    m_userName              = data.value("UserName", m_userName);
+    m_categorySortAscending = data.value("CategorySortAscending", m_categorySortAscending);
+    m_darkMode              = data.value("DarkMode", m_darkMode);
+    m_logSortAscending      = data.value("LogSortAscending", m_logSortAscending);
+    m_showSubcatTotals      = data.value("ShowSubcatTotals", m_showSubcatTotals);
+    m_showUsername          = data.value("ShowUsername", m_showUsername);
 }
 
 void UserSettings::Save()
